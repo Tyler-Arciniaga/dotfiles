@@ -29,7 +29,7 @@ for sid in $SPACES; do
       icon.color=0xff24273a label.color=0xff24273a)
   elif [[ -n "$apps" ]]; then
     args+=(--set "space.$sid" drawing=on
-      background.color=0x66494d64
+      background.color=0xcc494d64
       icon.color=0xffcad3f5 label.color=0xffcad3f5)
   else
     args+=(--set "space.$sid" drawing=off)
@@ -42,4 +42,12 @@ for sid in $SPACES; do
   fi
 done
 
-sketchybar "${args[@]}"
+# sketchybar "${args[@]}"
+# Skip the redraw entirely if nothing changed (polling and double events become free)
+STATE_FILE="/tmp/sketchybar_aerospace_state"
+state="${args[*]}"
+[[ -f "$STATE_FILE" && "$(<$STATE_FILE)" == "$state" ]] && exit 0
+print -r -- "$state" > "$STATE_FILE"
+
+# Fade color changes instead of snapping
+sketchybar --animate tanh 6 "${args[@]}"

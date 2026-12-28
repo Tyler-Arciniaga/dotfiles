@@ -1,0 +1,74 @@
+# =============================
+# General
+# =============================
+
+add_newline = false
+
+format = """
+$directory $git_branch$git_status $go $python $docker_context $kubernetes $cmd_duration $jobs
+$character
+"""
+
+# =============================
+# Directory
+# =============================
+
+[directory]
+style = "bold blue"
+truncate_to_repo = true
+truncation_length = 3
+read_only = "  "
+
+# =============================
+# Git
+# =============================
+
+[git_branch]
+symbol = " "
+style = "bold purple"
+
+[git_status]
+style = "red"
+format = '([$all_status$ahead_behind]($style))'
+
+# =============================
+# Docker
+# =============================
+
+[docker_context]
+symbol = "🐳 "
+style = "blue"
+
+# =============================
+# Kubernetes
+# =============================
+
+[kubernetes]
+symbol = "☸ "
+style = "yellow"
+disabled = false
+
+# =============================
+# Command Duration
+# =============================
+
+[cmd_duration]
+min_time = 2000
+format = "took [$duration]($style) "
+style = "bold yellow"
+
+# =============================
+# Background Jobs
+# =============================
+
+[jobs]
+symbol = "✦ "
+style = "magenta"
+
+# =============================
+# Prompt Character
+# =============================
+
+[character]
+success_symbol = "[➜](bold green)"
+error_symbol = "[✗](bold red)"

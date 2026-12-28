@@ -1,0 +1,11 @@
+# Whitelist: ignore everything, then opt in to configs worth keeping.
+# Anything new that apps drop into ~/.config (tokens, caches) stays ignored.
+/*
+!/.gitignore
+!/nvim/
+!/neofetch/
+!/rex/
+!/sketchybar/
+!/starship.toml
+
+.DS_Store
